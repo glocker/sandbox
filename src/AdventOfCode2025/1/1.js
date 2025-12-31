@@ -13,20 +13,16 @@ commands.map(command => {
 
   const value = Number(command.slice(1));
 
-  if (command.startsWith('L')) {
-    current = (current - value) % 100;
-  }
+  for (let i = 0; i < value; i++) {
+    if (command.startsWith('L')) {
+      current = (current - 1 + 100) % 100;
+    }
 
-  if (command.startsWith('R')) {
-    current = (current + value) % 100;
-  }
+    if (command.startsWith('R')) {
+      current = (current + 1) % 100;
+    }
 
-  if (current < 0) {
-    current += 100;
-  }
-
-  if (current === 0) {
-    result++;
+    if (current === 0) result++;
   }
 
 });
