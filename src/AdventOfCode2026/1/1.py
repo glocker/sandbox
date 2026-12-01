@@ -13,16 +13,33 @@ counts = {}
 for num in ids:
     counts[num] = counts.get(num, 0) + 1
 
+# Part 1
+# Work on a copy: we delete keys, and part 2 needs full dict
+part1 = counts.copy()
+
 # Three times: take ID with the highest count, then remove it from dict
-num1 = max(counts, key=counts.get)
-del counts[num1]
+num1 = max(part1, key=part1.get)
+del part1[num1]
 
-num2 = max(counts, key=counts.get)
-del counts[num2]
+num2 = max(part1, key=part1.get)
+del part1[num2]
 
-num3 = max(counts, key=counts.get)
-del counts[num3]
+num3 = max(part1, key=part1.get)
+del part1[num3]
 
-result = num1 * num2 * num3
-print(num1, num2, num3)
-print(result)
+print("Part 1:", num1, num2, num3, num1 * num2 * num3)
+
+# Part 2
+part2 = counts.copy()
+
+# Take ID with the lowest count
+num1 = min(part2, key=part2.get)
+del part2[num1]
+
+num2 = min(part2, key=part2.get)
+del part2[num2]
+
+num3 = min(part2, key=part2.get)
+del part2[num3]
+
+print("Part 2:", num1, num2, num3, num1 * num2 * num3)
